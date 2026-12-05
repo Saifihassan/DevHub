@@ -78,16 +78,16 @@ export default function Cylinder3DCarousel({
     const updateDimensions = () => {
       const w = window.innerWidth;
       if (w < 420) {
-        setCardDims({ width: 260, height: 370 });
-        setSpacingX(190);
+        setCardDims({ width: Math.min(256, w - 72), height: 345 });
+        setSpacingX(185);
         setMaxVisible(1.4);
-        setDepthFactor(85);
+        setDepthFactor(80);
         setAngleFactor(32);
       } else if (w < 640) {
-        setCardDims({ width: 280, height: 385 });
-        setSpacingX(215);
+        setCardDims({ width: 275, height: 365 });
+        setSpacingX(210);
         setMaxVisible(1.6);
-        setDepthFactor(95);
+        setDepthFactor(90);
         setAngleFactor(30);
       } else if (w < 1024) {
         setCardDims({ width: 320, height: 430 });
@@ -301,7 +301,7 @@ export default function Cylinder3DCarousel({
     <section
       ref={sectionRef}
       id={`${categoryKey}-carousel`}
-      className="relative py-10 sm:py-20 bg-transparent text-zinc-100 overflow-hidden border-b border-zinc-900/80 select-none"
+      className="relative py-12 sm:py-16 bg-transparent text-neutral-950 overflow-hidden border-b border-black/10 select-none"
       onMouseEnter={() => {
         isHoveredRef.current = true;
       }}
@@ -311,40 +311,40 @@ export default function Cylinder3DCarousel({
       }}
     >
       {/* Category Section Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-4 sm:pb-6 border-b border-zinc-900/90">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium uppercase tracking-wider bg-[#80202A]/20 text-[#d47883] border border-[#80202A]/40 mb-2 sm:mb-3 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#80202A]" />
-              <span>{categoryIndex} • {badge} ({itemCount} Items)</span>
-            </div>
-            <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-black/10">
+          <div className="min-w-0">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-neutral-500">
+              {categoryIndex} ({itemCount} items)
+            </p>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950 mt-1 text-balance">
               {title}
             </h2>
-            <p className="text-zinc-400 text-xs sm:text-sm mt-1 sm:mt-2 max-w-2xl font-normal leading-relaxed line-clamp-2 sm:line-clamp-none">
+            <p className="text-neutral-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed line-clamp-2 sm:line-clamp-none">
               {subtitle}
             </p>
           </div>
 
-          {/* Controls - Matte Maroon Buttons */}
-          <div className="flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto mt-2 sm:mt-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-500 uppercase tracking-wider font-medium mr-1">
-              Scroll / Drag 3D
+          <div className="flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto flex-shrink-0">
+            <span className="hidden sm:inline text-xs text-neutral-500 mr-1">
+              Drag or use arrows
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={() => stepRotation('prev')}
-                aria-label="Previous Item"
-                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-zinc-950/90 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#80202A] hover:bg-black transition-all flex items-center justify-center text-sm sm:text-lg active:scale-95 shadow-md backdrop-blur-md"
+                aria-label="Previous item"
+                className="w-9 h-9 rounded-xl bg-white/80 backdrop-blur-md border border-black/15 text-neutral-800 hover:bg-white transition-colors flex items-center justify-center text-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
               >
-                ←
+                <span aria-hidden="true">←</span>
               </button>
               <button
+                type="button"
                 onClick={() => stepRotation('next')}
-                aria-label="Next Item"
-                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-zinc-950/90 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#80202A] hover:bg-black transition-all flex items-center justify-center text-sm sm:text-lg active:scale-95 shadow-md backdrop-blur-md"
+                aria-label="Next item"
+                className="w-9 h-9 rounded-xl bg-white/80 backdrop-blur-md border border-black/15 text-neutral-800 hover:bg-white transition-colors flex items-center justify-center text-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
               >
-                →
+                <span aria-hidden="true">→</span>
               </button>
             </div>
             {openInNewTab ? (
@@ -352,28 +352,26 @@ export default function Cylinder3DCarousel({
                 href={activeItem?.liveUrl || '/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#80202A] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#942733] border border-[#80202A]/50 transition-all active:scale-95 shadow-md shadow-black/60 flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
               >
-                <span>{actionLabel}</span>
-                <span>↗</span>
+                {actionLabel}
               </a>
             ) : (
               <Link
                 href={activeItem?.liveUrl || '/'}
-                className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#80202A] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#942733] border border-[#80202A]/50 transition-all active:scale-95 shadow-md shadow-black/60 flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
               >
-                <span>{actionLabel}</span>
-                <span>→</span>
+                {actionLabel}
               </Link>
             )}
           </div>
         </div>
       </div>
 
-      {/* 3D Viewport - Clean 3D Stage with zero collision */}
+      {/* 3D Viewport */}
       <div
         ref={containerRef}
-        className={`relative w-full h-[450px] sm:h-[540px] lg:h-[620px] flex items-center justify-center overflow-hidden ${
+        className={`relative w-full h-[385px] sm:h-[500px] lg:h-[560px] flex items-center justify-center overflow-hidden ${
           isDraggingState ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         style={{
@@ -389,18 +387,9 @@ export default function Cylinder3DCarousel({
         onTouchMove={(e) => handlePointerMove(e.touches[0].clientX)}
         onTouchEnd={handlePointerUp}
       >
-        {/* Floor Line */}
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#80202A]/20 to-transparent pointer-events-none" />
-
-        {/* Ambient Center Floor Underglow */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-80 h-16 bg-[#80202A]/10 blur-3xl pointer-events-none rounded-full" />
-
-        {/* 3D Cards Stage */}
         <div
           className="relative w-full h-full flex items-center justify-center"
-          style={{
-            transformStyle: 'preserve-3d',
-          }}
+          style={{ transformStyle: 'preserve-3d' }}
         >
           {items.map((item, i) => {
             return (
@@ -409,7 +398,7 @@ export default function Cylinder3DCarousel({
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className="absolute group cursor-pointer"
+                className="absolute group"
                 style={{
                   width: `${cardDims.width}px`,
                   height: `${cardDims.height}px`,
@@ -419,106 +408,86 @@ export default function Cylinder3DCarousel({
                   willChange: 'transform, opacity, filter',
                   backfaceVisibility: 'hidden',
                 }}
-                onClick={() => handleCardClick(i, item)}
               >
-                {/* Standalone Card in Matte Black with Subtle Maroon Border */}
-                <div className="w-full h-full rounded-2xl overflow-hidden bg-[#0c0c10] border border-zinc-800 hover:border-[#80202A] transition-colors duration-200 relative flex flex-col justify-between shadow-2xl backdrop-blur-md">
-                  {/* Visual Screenshot or Photo */}
-                  <div className="relative w-full h-full overflow-hidden bg-black">
+                <button
+                  type="button"
+                  onClick={() => handleCardClick(i, item)}
+                  className="w-full h-full text-left rounded-2xl overflow-hidden bg-white/85 backdrop-blur-xl border border-black/15 hover:border-black transition-colors duration-200 relative flex flex-col justify-between shadow-xl shadow-black/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+                >
+                  <div className="relative w-full h-[58%] overflow-hidden bg-neutral-100 border-b border-black/10">
                     <img
                       src={item.previewImage}
                       alt={item.name}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      width={640}
+                      height={400}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-95" />
                   </div>
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-black/90 text-zinc-200 border border-zinc-800 backdrop-blur-md shadow-md truncate max-w-[70%]">
-                      {item.badge || item.industryTag}
-                    </span>
-                    <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#80202A] text-white flex items-center justify-center text-xs sm:text-sm font-bold shadow-md shadow-black/50 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                      {openInNewTab ? '↗' : '→'}
-                    </span>
-                  </div>
+                  <div className="flex-1 p-4 bg-white/80 flex flex-col justify-between min-w-0 w-full">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-neutral-500 mb-0.5 truncate">
+                        {item.industryTag}
+                      </p>
+                      <h3 className="text-sm sm:text-base font-semibold text-neutral-950 leading-snug line-clamp-1">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs text-neutral-600 line-clamp-2 mt-1 leading-relaxed">
+                        {item.headline}
+                      </p>
+                    </div>
 
-                  {/* Bottom Information Overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 bg-gradient-to-t from-black via-black/95 to-transparent z-10">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-widest text-[#d47883] font-semibold mb-0.5 truncate">
-                      {item.industryTag}
-                    </p>
-                    <h3 className="text-sm sm:text-base font-bold text-white leading-tight line-clamp-1 group-hover:text-zinc-200 transition-colors">
-                      {item.name}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-zinc-400 font-normal line-clamp-2 mt-1 leading-relaxed">
-                      {item.headline}
-                    </p>
-
-                    <div className="mt-3 flex items-center justify-between pt-2.5 border-t border-zinc-800/80">
-                      <span className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-wider font-medium truncate max-w-[65%]">
-                        {item.clientName ? `${item.clientName}` : '48h Turnkey Launch'}
+                    <div className="mt-2 pt-2 border-t border-black/8 flex items-center justify-between text-[11px]">
+                      <span className="text-neutral-500 truncate max-w-[60%]">
+                        {item.clientName ? item.clientName : '48h Launch'}
                       </span>
-                      <span className="text-[11px] sm:text-xs font-semibold text-[#d47883] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform flex-shrink-0">
-                        {actionLabel} <span>{openInNewTab ? '↗' : '→'}</span>
+                      <span className="font-semibold text-neutral-950 group-hover:underline underline-offset-4 flex-shrink-0">
+                        {actionLabel}
                       </span>
                     </div>
                   </div>
-                </div>
+                </button>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Active Item Spotlight Strip */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-4 sm:mt-6 relative z-10">
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#09090d]/90 border border-zinc-850 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 backdrop-blur-md">
-          <div className="flex items-center gap-3 sm:gap-4 w-full md:w-auto">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#80202A]/20 border border-[#80202A]/40 text-[#d47883] flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
-              {String(activeCardIndex + 1).padStart(2, '0')}
-            </div>
+      {/* Active Spotlight Row */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-4 relative z-10">
+        <div className="p-4 rounded-2xl glass-light flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="px-2.5 py-1 rounded-lg bg-neutral-950 text-white font-mono text-xs font-medium tabular-nums flex-shrink-0">
+              {String(activeCardIndex + 1).padStart(2, '0')} / {String(itemCount).padStart(2, '0')}
+            </span>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] sm:text-xs uppercase tracking-wider text-[#d47883] font-semibold truncate">
-                  {activeItem?.industryTag}
-                </span>
-                <span className="text-zinc-600 text-xs">•</span>
-                <span className="text-[10px] sm:text-xs text-zinc-400 flex-shrink-0">
-                  {activeCardIndex + 1} of {itemCount}
-                </span>
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white mt-0.5 truncate">
+              <h4 className="text-sm font-semibold text-neutral-950 truncate">
                 {activeItem?.name}
               </h4>
+              <p className="text-xs text-neutral-600 truncate">
+                {activeItem?.description}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t border-zinc-900 md:border-0">
-            <p className="hidden lg:block text-xs text-zinc-400 max-w-md line-clamp-1 font-normal">
-              {activeItem?.description}
-            </p>
-            {openInNewTab ? (
-              <a
-                href={activeItem?.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#80202A] text-white font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2"
-              >
-                <span>{actionLabel}</span>
-                <span className="text-[#d47883]">↗</span>
-              </a>
-            ) : (
-              <Link
-                href={activeItem?.liveUrl || '/'}
-                className="w-full sm:w-auto px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#80202A] text-white font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2"
-              >
-                <span>{actionLabel}</span>
-                <span className="text-[#d47883]">→</span>
-              </Link>
-            )}
-          </div>
+          {openInNewTab ? (
+            <a
+              href={activeItem?.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto text-center px-4 py-2.5 sm:py-2 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-xs transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+            >
+              {actionLabel}
+            </a>
+          ) : (
+            <Link
+              href={activeItem?.liveUrl || '/'}
+              className="w-full sm:w-auto text-center px-4 py-2.5 sm:py-2 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-xs transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+            >
+              {actionLabel}
+            </Link>
+          )}
         </div>
       </div>
     </section>

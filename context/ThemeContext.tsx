@@ -1,8 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
-type Theme = 'dark';
+type Theme = 'light';
 
 interface ThemeContextType {
   theme: Theme;
@@ -11,23 +11,19 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
-  setTheme: () => {}
+  setTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    setMounted(true);
-    // Enforce single matte black / dark theme across the application
     const root = document.documentElement;
-    root.classList.remove('light');
-    root.classList.add('dark');
-    root.style.colorScheme = 'dark';
+    root.classList.remove('dark');
+    root.classList.add('light');
+    root.style.colorScheme = 'light';
     try {
-      localStorage.setItem('agency_theme', 'dark');
+      localStorage.setItem('agency_theme', 'light');
     } catch {
       // ignore
     }
@@ -36,9 +32,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider
       value={{
-        theme: 'dark',
+        theme: 'light',
         toggleTheme: () => {},
-        setTheme: () => {}
+        setTheme: () => {},
       }}
     >
       {children}

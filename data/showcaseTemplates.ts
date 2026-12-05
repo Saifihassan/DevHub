@@ -39,44 +39,44 @@ export const CATEGORIES_CONFIG = [
   {
     id: 'all',
     name: 'All Templates',
-    count: 56,
+    count: 6,
     icon: 'GridIcon',
-    description: 'Explore our complete library of ready-to-deploy digital products'
+    description: 'Explore our 6 curated flagship designs across every core industry'
   },
   {
     id: 'ecom',
     name: 'E-Commerce Stores',
-    count: 20,
+    count: 2,
     icon: 'CartIcon',
     description: 'High-converting online storefronts with cart, checkout & WhatsApp sales'
   },
   {
     id: 'local',
     name: 'Local Businesses',
-    count: 15,
+    count: 2,
     icon: 'StoreIcon',
-    description: 'Tailored websites for salons, cafés, restaurants, gyms & studios'
+    description: 'Tailored websites for salons, dining venues & local service studios'
   },
   {
     id: 'software',
     name: 'Small Business Software',
-    count: 8,
+    count: 1,
     icon: 'TerminalIcon',
-    description: 'Interactive QR menus, table reservations, appointment booking & digital cards'
+    description: 'Interactive QR menus, table ordering & booking software'
   },
   {
     id: 'ai',
     name: 'AI Solutions & Agents',
-    count: 10,
+    count: 1,
     icon: 'BrainIcon',
-    description: 'Autonomous customer agents, voice receptionists, RAG search & web chatbots'
+    description: 'Autonomous customer support agents & grounded RAG chat systems'
   },
   {
     id: 'hospitality',
     name: 'Hospitality & Dining',
-    count: 7,
+    count: 1,
     icon: 'UtensilsIcon',
-    description: 'Fine dining menus, bakeries, food trucks & table reservation tools'
+    description: 'Fine dining showcases & online table reservation experiences'
   }
 ];
 
@@ -155,7 +155,7 @@ export const AGENCY_SERVICES = [
   }
 ];
 
-export const ALL_TEMPLATES: TemplateItem[] = [
+export const ALL_TEMPLATES_ARCHIVE: TemplateItem[] = [
   // -------------------------------------------------------------
   // E-COMMERCE: CLOTHING / FASHION (5)
   // -------------------------------------------------------------
@@ -2301,11 +2301,24 @@ export const ALL_TEMPLATES: TemplateItem[] = [
   }
 ];
 
+export const ACTIVE_TEMPLATE_IDS = new Set([
+  'ecom-streetwear',
+  'ecom-volt-modern',
+  'local-unisex-salon',
+  'local-fine-dining',
+  'software-qr-restaurant',
+  'ai-agent-customer-support',
+]);
+
+export const ALL_TEMPLATES: TemplateItem[] = ALL_TEMPLATES_ARCHIVE.filter((t) =>
+  ACTIVE_TEMPLATE_IDS.has(t.id)
+);
+
 export const HOW_IT_WORKS_STEPS = [
   {
     step: '01',
     title: 'Pick Your Template',
-    subtitle: 'From 56+ Proven Niches',
+    subtitle: 'From 6 Curated Flagship Designs',
     description: 'Browse our extensive catalog of conversion-tested designs across e-commerce, local businesses, software, and AI solutions.',
     icon: 'SparklesIcon',
     color: '#3b82f6'
@@ -2338,9 +2351,9 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const AGENCY_STATS = [
   {
-    value: '56+',
-    label: 'Ready-to-Deploy Templates',
-    sub: 'E-com, Local, Software & AI'
+    value: '6',
+    label: 'Curated Flagship Templates',
+    sub: 'E-com, Local, Dining, Software & AI'
   },
   {
     value: '140+',

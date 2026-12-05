@@ -1,11 +1,11 @@
 {
   "name": "Dev Hub | Engineering The Future",
   "short_name": "Dev Hub",
-  "description": "56+ Production Architectures & Turnkey Digital Systems",
+  "description": "Simple, fast websites, online stores, business software & AI assistants built for your business in 48 hours.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#80202A",
+  "background_color": "#F4F4F5",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "/icon-192.png?v=devhub3",

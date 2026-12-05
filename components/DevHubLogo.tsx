@@ -10,87 +10,82 @@ interface DevHubLogoProps {
   glow?: boolean;
   asLink?: boolean;
   href?: string;
+  tone?: 'light' | 'dark';
 }
 
 export default function DevHubLogo({
   className = '',
   size = 'md',
   withTagline = true,
-  glow = false,
   asLink = true,
   href = '/',
+  tone = 'light',
 }: DevHubLogoProps) {
-  // Size scales
   const scales = {
-    sm: { iconH: 26, devText: 'text-lg', tagText: 'text-[7px]', gap: 'gap-2' },
-    md: { iconH: 34, devText: 'text-2xl', tagText: 'text-[9px]', gap: 'gap-2.5' },
-    lg: { iconH: 44, devText: 'text-3xl', tagText: 'text-[11px]', gap: 'gap-3' },
-    xl: { iconH: 60, devText: 'text-5xl', tagText: 'text-xs', gap: 'gap-4' },
+    sm: { iconH: 24, devText: 'text-base', tagText: 'text-[9px]', gap: 'gap-2' },
+    md: { iconH: 28, devText: 'text-xl', tagText: 'text-[10px]', gap: 'gap-2.5' },
+    lg: { iconH: 36, devText: 'text-2xl', tagText: 'text-[11px]', gap: 'gap-3' },
+    xl: { iconH: 48, devText: 'text-4xl', tagText: 'text-xs', gap: 'gap-3.5' },
   };
 
   const current = scales[size];
+  const isLight = tone === 'light';
 
   const content = (
-    <div className={`inline-flex items-center ${current.gap} group select-none ${className}`}>
-      {/* Code Bracket Icon </> in Matte Maroon #80202A & Charcoal #444444 */}
+    <div translate="no" className={`inline-flex items-center ${current.gap} group select-none ${className}`}>
       <div className="relative flex-shrink-0">
         <svg
           height={current.iconH}
           viewBox="0 0 160 150"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="transition-transform duration-300 group-hover:scale-105"
+          aria-hidden="true"
+          className="transition-transform duration-200 group-hover:scale-105"
         >
-          {/* Left Bracket (Matte Maroon) */}
           <path
             d="M 60 20 L 10 75 L 60 130"
             fill="none"
-            stroke="#80202A"
+            stroke={isLight ? '#09090B' : '#FFFFFF'}
             strokeWidth="18"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="transition-colors group-hover:stroke-[#942733]"
           />
-          {/* Center Slash (Dark Charcoal) */}
           <path
             d="M 100 10 L 60 140"
             fill="none"
-            stroke="#444444"
+            stroke={isLight ? '#71717A' : '#A1A1AA'}
             strokeWidth="18"
             strokeLinecap="round"
-            className="transition-colors group-hover:stroke-zinc-500"
           />
-          {/* Right Bracket (Matte Maroon) */}
           <path
             d="M 100 20 L 150 75 L 100 130"
             fill="none"
-            stroke="#80202A"
+            stroke={isLight ? '#09090B' : '#FFFFFF'}
             strokeWidth="18"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="transition-colors group-hover:stroke-[#942733]"
           />
         </svg>
-
-        {/* Subtle Matte Maroon Ambient Halo */}
-        {glow && (
-          <div className="absolute inset-0 bg-[#80202A]/15 rounded-full blur-md pointer-events-none -z-10 group-hover:bg-[#80202A]/25 transition-colors" />
-        )}
       </div>
 
-      {/* Typography Block: Dev (Off-White) + Hub (Matte Maroon #80202A) + Tagline */}
       <div className="flex flex-col justify-center leading-none">
-        <div className={`font-black tracking-tight ${current.devText} flex items-baseline`}>
-          <span className="text-[#F3F4F6] tracking-tight">Dev</span>
-          <span className="text-[#80202A] tracking-tight ml-0.5 group-hover:text-[#942733] transition-colors">
+        <div className={`font-bold tracking-tight ${current.devText} flex items-center gap-1`}>
+          <span className={isLight ? 'text-neutral-950' : 'text-white'}>Dev</span>
+          <span
+            className={`px-1.5 py-0.5 rounded-md text-[0.82em] leading-none font-bold ${
+              isLight ? 'bg-neutral-950 text-white' : 'bg-white text-neutral-950'
+            }`}
+          >
             Hub
           </span>
         </div>
         {withTagline && (
           <span
-            className={`font-semibold uppercase tracking-[0.28em] text-[#888899] mt-1 opacity-90 ${current.tagText}`}
+            className={`font-medium tracking-[0.14em] uppercase mt-1 ${
+              isLight ? 'text-neutral-500' : 'text-neutral-400'
+            } ${current.tagText}`}
           >
-            ENGINEERING THE FUTURE
+            Engineering The Future
           </span>
         )}
       </div>
@@ -99,7 +94,11 @@ export default function DevHubLogo({
 
   if (asLink) {
     return (
-      <Link href={href} className="focus:outline-none focus-visible:ring-1 focus-visible:ring-[#80202A] rounded-lg">
+      <Link
+        href={href}
+        aria-label="Dev Hub Home"
+        className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+      >
         {content}
       </Link>
     );
