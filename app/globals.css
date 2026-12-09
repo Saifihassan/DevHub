@@ -2,63 +2,207 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed, 3s) * 2) infinite linear;
+  --animate-border-beam: border-beam 7s linear infinite;
+}
+
 :root {
   --app-bg: #000000;
-  --app-surface: #08080a;
-  --app-surface-elevated: #111115;
-  --app-card-border: rgba(255, 255, 255, 0.08);
+  --app-surface: #070707;
+  --app-surface-elevated: #0e0e0e;
+  --app-ink: #ffffff;
+  --app-ink-muted: #9a9aa0;
+  --app-border: rgba(255, 255, 255, 0.12);
   color-scheme: dark;
 }
 
-html, body {
-  background-color: #000000 !important;
-  color: #f4f4f6;
-  scroll-behavior: smooth;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-
-/* Luxury Matte Black & Matte Maroon Design System Utilities */
-.bg-matte-dark {
+html {
   background-color: #000000;
+  color: #ffffff;
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(255, 255, 255, 0.25) #000000;
+  scrollbar-width: thin;
 }
 
-.bg-matte-surface {
-  background-color: #08080a;
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  caret-color: #ffffff;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-.bg-matte-elevated {
-  background-color: #111114;
+/* Monochrome Browser Surface Theming */
+::selection {
+  background-color: #ffffff;
+  color: #000000;
 }
 
-.border-matte {
-  border-color: rgba(255, 255, 255, 0.08);
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
-.matte-maroon-button {
-  background: #80202A;
-  border: 1px solid rgba(148, 39, 51, 0.5);
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.7);
-  transition: all 0.2s ease;
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.matte-maroon-button:hover {
-  background: #942733;
-  border-color: rgba(148, 39, 51, 0.8);
-  transform: translateY(-1px);
+::-webkit-scrollbar-track {
+  background: #000000;
 }
 
-.metallic-button {
-  background: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  border: 2px solid #000000;
 }
 
-.metallic-button:hover {
-  border-color: rgba(128, 32, 42, 0.6);
-  background: #17171c;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
 }
 
-/* 3D Cylindrical Carousel Specific Styles */
+@keyframes pixel-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+
+@keyframes border-beam {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes light-ray {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateX(-50%) rotate(var(--ray-from, -12deg));
+  }
+  50% {
+    opacity: var(--ray-peak, 0.75);
+    transform: translateX(-50%) rotate(var(--ray-to, 12deg));
+  }
+}
+
+.animate-light-ray {
+  animation: light-ray 14s ease-in-out infinite;
+}
+
+@keyframes ripple-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+.animate-ripple-pulse {
+  animation: ripple-pulse 3.6s ease infinite;
+}
+
+@keyframes meteor-streak {
+  0% {
+    transform: rotate(var(--angle, -215deg)) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--angle, -215deg)) translateX(-460px);
+    opacity: 0;
+  }
+}
+
+.animate-meteor-streak {
+  animation: meteor-streak 5s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .perspective-stage {
   perspective: 1600px;
   perspective-origin: 50% 50%;
@@ -85,7 +229,6 @@ html, body {
   scrollbar-width: none;
 }
 
-/* Dev Hub Intro Loader Instant Screen Lock (Prevents Homepage Flash) */
 html.devhub-intro-active body {
   overflow: hidden !important;
 }
@@ -96,4 +239,20 @@ html.devhub-intro-active body {
 
 html.devhub-intro-active #devhub-intro-overlay {
   display: flex !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-vertical,
+  .animate-shimmer-slide,
+  .animate-spin-around,
+  .animate-border-beam,
+  .animate-light-ray,
+  .animate-ripple-pulse,
+  .animate-meteor-streak {
+    animation: none !important;
+  }
 }
